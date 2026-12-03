@@ -1,0 +1,9 @@
+**The striking thing:** you've framed this as money versus people, but the real image is a table. Right now your life has a long table with everyone you love around it. The offer asks whether you can build a second one somewhere else.
+
+**The creative idea: draw the table before you decide.** Take a large sheet of paper and sketch your life in each city as a map. Mark the people you see weekly, the people you see monthly, the places you go without thinking, and the Tuesday-night moments that nobody plans. Then sketch the other city the same way, with what you actually know about it and blank space for the rest. Don't write numbers. Put the 20% somewhere on the page, perhaps as a small coin in the corner, and see how big it looks next to the rest.
+
+It would move people because it shows a feeling that a pros-and-cons list hides: the ordinary belonging of a life that is already full, set against an empty page that is full of possibility but still empty. Many people feel the answer when they see which map they want to keep drawing. That is my own imaginative suggestion. Nothing in your question says it will work for you.
+
+**One honest weakness:** a drawing favors what is already vivid. Your current city is full of detail because you've lived in it, while the new city will always look sparse and lose by default. The fix is to give the new city a fair chance. Spend a weekend there, or video-call someone who lives there. Then draw only what you learned, not what you imagined. Also ask whether the drawing is a picture of your life or of your habits.
+
+**What I can't tell you:** I don't know how close you are to your friends and family, whether the job advances your career, or what 20% means for your finances. Those facts could change the answer. If the job is a real step up and you'd regret not trying, it may be worth going. If the raise is the only draw, the table you already have is worth a lot.
