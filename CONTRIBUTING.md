@@ -29,12 +29,12 @@ description: One or two sentences: what the skill does and when to use it.
 - `name`: lowercase letters, digits and single hyphens, at most 40 characters (E3D Pilot's limit; the spec allows 64). It must equal the directory name.
 - `description`: required, at most 1,024 characters.
 - Use only `name` and `description` unless you have a reason. Optional spec fields (`license`, `compatibility`, `metadata`, `allowed-tools`) are accepted by the validator.
-- Put the skill at `skills/<category>/<name>/SKILL.md`. Categories: creative, scientific, critical, strategic, engineering, philosophical.
+- Put the skill at `skills/<name>/SKILL.md` and list it under its category in `CATEGORY_MAP` in `scripts/lib.mjs`. Categories: creative, scientific, critical, strategic, engineering, philosophical.
 
 ## Steps
 
 1. Fork the repository and create a branch.
-2. Add `skills/<category>/<name>/SKILL.md`.
+2. Add `skills/<name>/SKILL.md` and its entry in `CATEGORY_MAP`.
 3. Run `npm run build` to regenerate `skills.json`, then add the skill to the table in `README.md`.
 4. Run `npm test`. It must pass with no errors.
 5. Try your skill on at least two questions from `evals/questions.json` and check that its answer differs in a useful way from the no-skill baseline and from similar skills. Mention what you tried in the pull request.

@@ -2,7 +2,7 @@
 // Validates the whole repository. Exit code 1 on any error. No dependencies.
 import { readFileSync, readdirSync, existsSync, statSync } from 'node:fs';
 import { join, dirname, resolve, relative } from 'node:path';
-import { ROOT, CATEGORIES, ORIGINALS, discover, words, sha256 } from './lib.mjs';
+import { ROOT, CATEGORIES, CATEGORY_MAP, ORIGINALS, discover, words, sha256 } from './lib.mjs';
 
 const errors = [], warnings = [];
 const err = (m) => errors.push(m);
@@ -12,13 +12,15 @@ const warn = (m) => warnings.push(m);
 const LIMITS = { newMin: 75, newMax: 250, hardMax: 400, originalHardMax: 600, descMax: 1024, nameMax: 40, bodyBytes: 8192 };
 const skills = discover();
 
-// Structure: exactly six categories, five skills each, 30 total.
-const cats = readdirSync(join(ROOT, 'skills')).filter((d) => statSync(join(ROOT, 'skills', d)).isDirectory()).sort();
-if (JSON.stringify(cats) !== JSON.stringify([...CATEGORIES].sort())) err(`categories must be exactly ${CATEGORIES.join(', ')}; found ${cats.join(', ')}`);
+// Structure: exactly six categories, five skills each, 30 total, one folder per skill.
+const mapped = Object.values(CATEGORY_MAP).flat();
+if (JSON.stringify(Object.keys(CATEGORY_MAP)) !== JSON.stringify(CATEGORIES)) err(`CATEGORY_MAP must have exactly the categories ${CATEGORIES.join(', ')}`);
 for (const c of CATEGORIES) {
-  const n = skills.filter((s) => s.category === c).length;
+  const n = (CATEGORY_MAP[c] || []).length;
   if (n !== 5) err(`category ${c} has ${n} skills, expected 5`);
 }
+for (const s of skills) if (!s.error && !s.category) err(`${s.path}: not listed in CATEGORY_MAP (scripts/lib.mjs)`);
+for (const n of mapped) if (!skills.some((s) => s.dir === n)) err(`CATEGORY_MAP lists "${n}" but skills/${n}/SKILL.md does not exist`);
 if (skills.length !== 30) err(`expected 30 skills, found ${skills.length}`);
 
 const seen = new Map();
@@ -72,7 +74,7 @@ if (manifest) {
 const readme = existsSync(join(ROOT, 'README.md')) ? readFileSync(join(ROOT, 'README.md'), 'utf8') : '';
 if (!readme) err('README.md missing');
 for (const f of ['LICENSE', 'CONTRIBUTING.md', 'SECURITY.md']) if (!existsSync(join(ROOT, f))) err(`${f} missing`);
-for (const s of skills.filter((x) => x.fm)) if (!readme.includes(`](skills/${s.category}/${s.dir}/SKILL.md)`)) err(`README does not link ${s.path}`);
+for (const s of skills.filter((x) => x.fm)) if (!readme.includes(`](skills/${s.dir}/SKILL.md)`)) err(`README does not link ${s.path}`);
 
 // Broken relative links in all Markdown files.
 function mdFiles(dir) {
