@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "note": "Common evaluation set. Two questions per domain. The default eval run uses the first question of each domain.",
+  "questions": [
+    { "id": "ent-1", "domain": "entrepreneurship", "text": "I'm thinking about starting a subscription service that delivers a weekly box of locally grown vegetables to offices. Is this a good business to start?" },
+    { "id": "ent-2", "domain": "entrepreneurship", "text": "My two-person software startup has $80,000 left and eight months of runway. Should we try to raise money or focus on getting profitable?" },
+    { "id": "sci-1", "domain": "science", "text": "Why do some species go extinct while others, like cockroaches, seem to survive almost anything?" },
+    { "id": "sci-2", "domain": "science", "text": "How should I think about whether a new study claiming that a common food prevents heart disease is worth believing?" },
+    { "id": "eng-1", "domain": "software engineering", "text": "Our team's web app has grown for five years and every change now breaks something unrelated. Should we rewrite it from scratch?" },
+    { "id": "eng-2", "domain": "software engineering", "text": "We need to add real-time notifications to our product. How should we approach designing it?" },
+    { "id": "cre-1", "domain": "creativity", "text": "I want to make something memorable for my town's 200th anniversary celebration, but we only have a small budget. Where do I start?" },
+    { "id": "cre-2", "domain": "creativity", "text": "I'm stuck on the plot of my novel: the main character has everything she wants by chapter ten. What do I do?" },
+    { "id": "day-1", "domain": "everyday decisions", "text": "I've been offered a job in another city that pays 20% more, but all my friends and family live here. Should I take it?" },
+    { "id": "day-2", "domain": "everyday decisions", "text": "Should I buy a used car for $9,000 or lease a new one for $350 a month?" }
+  ]
+}

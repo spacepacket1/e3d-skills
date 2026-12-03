@@ -1,0 +1,14 @@
+{
+  "name": "e3d-skills",
+  "version": "0.1.0",
+  "description": "Give your AI new ways to think. A curated library of lightweight reasoning skills.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node scripts/build-manifest.mjs",
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/spacepacket1/e3d-skills.git" }
+}
