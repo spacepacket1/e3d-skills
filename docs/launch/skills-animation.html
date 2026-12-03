@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E3D Skills: 30 ways to think (looping animation)</title>
+<style>
+  :root { color-scheme: dark; }
+  html, body { margin: 0; height: 100%; background: #05080c; overflow: hidden; }
+  body { display: grid; place-items: center; font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  /* A 1280x720 stage (16:9, what X and LinkedIn show uncropped), scaled to the window. Every frame is computed from the time, so it can be rendered to video exactly. */
+  #stage { position: relative; width: 1280px; height: 720px; flex: none; transform-origin: center; overflow: hidden; color: #e8eef5;
+    background: radial-gradient(1100px 600px at 20% 10%, #12263a 0%, transparent 60%), radial-gradient(900px 600px at 90% 100%, #2a1638 0%, transparent 55%), #070b11; }
+  .scene { position: absolute; inset: 0; opacity: 0; }
+
+  #s1 { display: grid; place-content: center; text-align: center; gap: 18px; }
+  #s1 .kicker { letter-spacing: .32em; text-transform: uppercase; font-size: 20px; color: #7fb0ff; }
+  #s1 h1 { margin: 0; font-size: 104px; line-height: 1.02; font-weight: 800; letter-spacing: -.02em; }
+  #s1 h1 em { font-style: normal; background: linear-gradient(90deg, #7fb0ff, #c28bff 55%, #ff9ec4); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  #s1 p { margin: 0; font-size: 30px; color: #9fb1c4; }
+
+  #s2 { padding: 46px 56px; }
+  #s2 .top { display: flex; justify-content: space-between; align-items: baseline; margin-bottom: 22px; }
+  #s2 .top b { font-size: 34px; letter-spacing: -.01em; }
+  #s2 .top span { font-size: 22px; color: #9fb1c4; }
+  .grid { display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 20px; height: 560px; }
+  .card { border: 1px solid #22344a; border-radius: 18px; padding: 20px 22px; background: rgba(14,24,38,.72); opacity: 0; }
+  .card h3 { margin: 0 0 12px; font-size: 22px; letter-spacing: .14em; text-transform: uppercase; color: var(--c); }
+  .card ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 7px; }
+  .card li { font-size: 26px; font-weight: 600; opacity: 0; }
+  .card li::before { content: ""; display: inline-block; width: 9px; height: 9px; border-radius: 50%; background: var(--c); margin-right: 12px; vertical-align: middle; }
+
+  #s3 { padding: 56px 72px; display: grid; align-content: start; gap: 22px; }
+  #s3 .q { font-size: 20px; letter-spacing: .24em; text-transform: uppercase; color: #7fb0ff; }
+  #s3 .ask { font-size: 52px; font-weight: 700; line-height: 1.1; min-height: 120px; letter-spacing: -.01em; }
+  #s3 .caret { display: inline-block; width: 4px; height: .9em; background: #7fb0ff; margin-left: 6px; vertical-align: -.08em; }
+  .ans { display: grid; gap: 16px; }
+  .a { display: grid; grid-template-columns: 210px 1fr; gap: 22px; align-items: center; padding: 18px 24px; border-radius: 16px; border: 1px solid #22344a; background: rgba(14,24,38,.8); opacity: 0; }
+  .a b { font-size: 26px; color: var(--c); }
+  .a span { font-size: 28px; line-height: 1.25; }
+
+  #s4 { display: grid; place-content: center; text-align: center; gap: 20px; }
+  #s4 .big { font-size: 64px; font-weight: 800; letter-spacing: -.02em; }
+  #s4 .url { font-size: 38px; color: #7fb0ff; font-family: ui-monospace, "SF Mono", Menlo, monospace; }
+  #s4 .small { font-size: 24px; color: #9fb1c4; }
+
+  #bar { position: absolute; left: 0; bottom: 0; height: 4px; width: 0; background: linear-gradient(90deg, #7fb0ff, #c28bff, #ff9ec4); }
+</style>
+</head>
+<body>
+<div id="stage" aria-label="Animation: E3D Skills, 30 ways for an AI to think, in six groups of five">
+  <section class="scene" id="s1">
+    <div class="kicker">Open source · MIT</div>
+    <h1>E3D <em>Skills</em></h1>
+    <p>30 ways for an AI to think</p>
+  </section>
+
+  <section class="scene" id="s2">
+    <div class="top"><b>Six groups. Thirty perspectives.</b><span>one Markdown file each</span></div>
+    <div class="grid" id="grid"></div>
+  </section>
+
+  <section class="scene" id="s3">
+    <div class="q">Same question, different lens</div>
+    <div class="ask"><span id="typed"></span><span class="caret" id="caret"></span></div>
+    <div class="ans" id="ans"></div>
+  </section>
+
+  <section class="scene" id="s4">
+    <div class="big">Which lens is missing?</div>
+    <div class="url">github.com/spacepacket1/e3d-skills</div>
+    <div class="small">30 skills · Claude Code · Codex · MIT</div>
+  </section>
+  <div id="bar"></div>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var GROUPS = [
+    ['Creative', '#ff9ec4', ['artist', 'futurist', 'inventor', 'science-fiction-writer', 'storyteller']],
+    ['Scientific', '#7fe3c8', ['astronaut', 'entropy', 'evolutionary-biologist', 'quantum-physicist', 'riemann']],
+    ['Critical', '#ffd36e', ['contrarian', 'detective', 'devils-advocate', 'first-principles', 'skeptic']],
+    ['Strategic', '#7fb0ff', ['asymmetric-thinker', 'chess-master', 'economist', 'entrepreneur', 'game-theorist']],
+    ['Engineering', '#c28bff', ['architect', 'hacker', 'minimalist', 'reverse-engineer', 'systems-thinker']],
+    ['Philosophical', '#ff8f6b', ['anthropologist', 'child', 'historian', 'socratic-thinker', 'stoic']]
+  ];
+  var QUESTION = 'Is a weekly vegetable box for offices a good business?';
+  var ANSWERS = [
+    ['entrepreneur', '#7fb0ff', 'Not yet knowable. Test the customer first.'],
+    ['economist', '#ffd36e', 'It is a logistics business that happens to sell vegetables.'],
+    ['child', '#ff8f6b', 'Why would anyone keep paying every week?']
+  ];
+  var LOOP = 20; // seconds
+
+  var $ = function (id) { return document.getElementById(id); };
+  var stage = $('stage'), grid = $('grid'), ans = $('ans'), typed = $('typed'), caret = $('caret'), bar = $('bar');
+  var scenes = ['s1', 's2', 's3', 's4'].map($);
+
+  var cards = GROUPS.map(function (g) {
+    var card = document.createElement('div'); card.className = 'card'; card.style.setProperty('--c', g[1]);
+    var h = document.createElement('h3'); h.textContent = g[0]; card.appendChild(h);
+    var ul = document.createElement('ul');
+    var lis = g[2].map(function (n) { var li = document.createElement('li'); li.textContent = n; ul.appendChild(li); return li; });
+    card.appendChild(ul); grid.appendChild(card);
+    return { el: card, lis: lis };
+  });
+  var rows = ANSWERS.map(function (a) {
+    var row = document.createElement('div'); row.className = 'a'; row.style.setProperty('--c', a[1]);
+    var b = document.createElement('b'); b.textContent = a[0];
+    var s = document.createElement('span'); s.textContent = a[2];
+    row.appendChild(b); row.appendChild(s); ans.appendChild(row);
+    return row;
+  });
+
+  var clamp = function (x) { return x < 0 ? 0 : x > 1 ? 1 : x; };
+  var ease = function (p) { return 1 - Math.pow(1 - p, 3); };
+  var prog = function (t, t0, dur) { return ease(clamp((t - t0) / dur)); };
+  // 1 inside [a, b], fading over `f` seconds at each end (a fade of 0 means no fade at that end)
+  var win = function (t, a, b, f, fin) { var i = fin === 0 ? (t >= a ? 1 : 0) : clamp((t - a) / f); return Math.min(i, 1 - clamp((t - b) / f)); };
+
+  // Everything on screen is a function of the time `t` in seconds, so a frame can be drawn exactly (for video) or played live.
+  function renderAt(t) {
+    t = ((t % LOOP) + LOOP) % LOOP;
+    scenes[0].style.opacity = win(t, 0, 3.0, 0.5, 0);
+    scenes[1].style.opacity = win(t, 3.2, 10.6, 0.5);
+    scenes[2].style.opacity = win(t, 10.8, 17.0, 0.5);
+    scenes[3].style.opacity = win(t, 17.2, 19.5, 0.5);
+    cards.forEach(function (c, i) {
+      var t0 = 3.5 + i * 1.05, p = prog(t, t0, 0.5);
+      c.el.style.opacity = p; c.el.style.transform = 'translateY(' + (18 * (1 - p)) + 'px) scale(' + (0.98 + 0.02 * p) + ')';
+      c.lis.forEach(function (li, j) { var q = prog(t, t0 + 0.26 + j * 0.15, 0.35); li.style.opacity = q; li.style.transform = 'translateX(' + (-10 * (1 - q)) + 'px)'; });
+    });
+    var n = Math.floor(clamp((t - 11.2) / (QUESTION.length * 0.038)) * QUESTION.length);
+    typed.textContent = QUESTION.slice(0, n);
+    caret.style.opacity = (Math.floor(t * 2) % 2 === 0 || n < QUESTION.length) ? 1 : 0;
+    rows.forEach(function (r, i) { var p = prog(t, 13.7 + i * 1.1, 0.5); r.style.opacity = p; r.style.transform = 'translateY(' + (14 * (1 - p)) + 'px)'; });
+    bar.style.width = (t / LOOP * 100) + '%';
+  }
+  window.renderAt = renderAt;
+  window.LOOP_SECONDS = LOOP;
+
+  function fit() { var s = Math.min(innerWidth / 1280, innerHeight / 720); stage.style.transform = 'scale(' + s + ')'; }
+  addEventListener('resize', fit); fit();
+
+  var reduced = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (/[?&#]static/.test(location.href) || reduced) { renderAt(12.5); return; } // a still of the six groups and the answers
+  var start = performance.now();
+  addEventListener('keydown', function (e) { if (e.key === 'r' || e.key === 'R') start = performance.now(); });
+  (function tick() { if (!window.__manual) renderAt((performance.now() - start) / 1000); requestAnimationFrame(tick); })();
+})();
+</script>
+</body>
+</html>
