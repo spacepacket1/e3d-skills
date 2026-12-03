@@ -106,9 +106,9 @@
       "path": "skills/scientific/entropy/SKILL.md",
       "url": "https://github.com/spacepacket1/e3d-skills/blob/main/skills/scientific/entropy/SKILL.md",
       "raw_url": "https://raw.githubusercontent.com/spacepacket1/e3d-skills/main/skills/scientific/entropy/SKILL.md",
-      "words": 226,
+      "words": 236,
       "original": false,
-      "sha256": "72443833a6d901c162783c5593cb67d7c07a9cc558899ecf72669dc3997bb4f1"
+      "sha256": "3857a272961b59b0ea0f0228f148efef8340e35649b2afb68c2fc97f652c710a"
     },
     {
       "name": "evolutionary-biologist",
@@ -117,9 +117,9 @@
       "path": "skills/scientific/evolutionary-biologist/SKILL.md",
       "url": "https://github.com/spacepacket1/e3d-skills/blob/main/skills/scientific/evolutionary-biologist/SKILL.md",
       "raw_url": "https://raw.githubusercontent.com/spacepacket1/e3d-skills/main/skills/scientific/evolutionary-biologist/SKILL.md",
-      "words": 205,
+      "words": 229,
       "original": false,
-      "sha256": "ce8ebb4ec82ae9de79c3153b67ecb62af56d8899cf120b4ea44a4b68a29f6369"
+      "sha256": "9c7713638069d146694b3878840f5c24b664a4a2186be3040878765bd1b2571c"
     },
     {
       "name": "quantum-physicist",
@@ -146,35 +146,35 @@
     {
       "name": "contrarian",
       "category": "critical",
-      "description": "Take the opposite position on purpose and find out whether the crowd is wrong. Identifies the consensus, asks what would have to be true for it to be mistaken, and returns a position only where the opposite is actually defensible.",
+      "description": "Take the opposite position on purpose to test a widely held belief. Aimed at consensus views, not at the user's own plan or a single claim. Identifies the consensus, asks what would have to be true for it to be mistaken, and returns a position only where the opposite is actually defensible.",
       "path": "skills/critical/contrarian/SKILL.md",
       "url": "https://github.com/spacepacket1/e3d-skills/blob/main/skills/critical/contrarian/SKILL.md",
       "raw_url": "https://raw.githubusercontent.com/spacepacket1/e3d-skills/main/skills/critical/contrarian/SKILL.md",
       "words": 201,
       "original": false,
-      "sha256": "88925878e75feeb5357dcbd07a3c2bd7ba61e076a4d5c67323447a0c19927673"
+      "sha256": "3b82640b2bb9bd17712389660c6786609602c116d0753e3b58a6000479771947"
     },
     {
       "name": "detective",
       "category": "critical",
-      "description": "Work backward from the clues to the most likely explanation. Separates observation from inference, lists suspects, looks for the detail that does not fit, and names the next piece of evidence to collect.",
+      "description": "Work backward from clues about something that happened to the most likely explanation. For events and sequences, where skeptic checks one claim and reverse-engineer studies a built thing. Separates observation from inference, lists suspects, looks for the detail that does not fit, and names the next piece of evidence to collect.",
       "path": "skills/critical/detective/SKILL.md",
       "url": "https://github.com/spacepacket1/e3d-skills/blob/main/skills/critical/detective/SKILL.md",
       "raw_url": "https://raw.githubusercontent.com/spacepacket1/e3d-skills/main/skills/critical/detective/SKILL.md",
       "words": 206,
       "original": false,
-      "sha256": "8dc86ee7180e996324cdd26ef73cc437e7d6df669f07605feadaaa16f01ceefb"
+      "sha256": "16664313766b36be28011adf5eb4e16a5e564e5ca18d26e4f91bd416dcfbf042"
     },
     {
       "name": "devils-advocate",
       "category": "critical",
-      "description": "Argue as strongly as possible against a plan the user favours, so its weak points show before reality finds them. Builds the best case against, ranks the objections, and says which ones can be answered and how.",
+      "description": "Argue as strongly as possible against the user's own plan, so its weak points show before reality finds them. Builds the best case against, ranks the objections, and says which ones can be answered and how.",
       "path": "skills/critical/devils-advocate/SKILL.md",
       "url": "https://github.com/spacepacket1/e3d-skills/blob/main/skills/critical/devils-advocate/SKILL.md",
       "raw_url": "https://raw.githubusercontent.com/spacepacket1/e3d-skills/main/skills/critical/devils-advocate/SKILL.md",
       "words": 208,
       "original": false,
-      "sha256": "1f6d61fcf55a7e5e11386d8e5717098481ae55eb70d1a8e62e48d7a68f005e9c"
+      "sha256": "4ad6cac3bd7e064cfbc0fd562ef91e312c27dbd2761db3dd565ff6c55587119f"
     },
     {
       "name": "first-principles",
@@ -190,13 +190,13 @@
     {
       "name": "skeptic",
       "category": "critical",
-      "description": "Ask how anyone knows. Checks the claim, the evidence behind it, the alternative explanations and the incentives of the source, and returns how much confidence the evidence actually supports.",
+      "description": "Ask how anyone knows. Aimed at a specific factual claim: checks the claim, the evidence behind it, the alternative explanations and the incentives of the source, and returns how much confidence the evidence actually supports.",
       "path": "skills/critical/skeptic/SKILL.md",
       "url": "https://github.com/spacepacket1/e3d-skills/blob/main/skills/critical/skeptic/SKILL.md",
       "raw_url": "https://raw.githubusercontent.com/spacepacket1/e3d-skills/main/skills/critical/skeptic/SKILL.md",
       "words": 192,
       "original": false,
-      "sha256": "290570cea7b52f4523d766036d63ddf43a648e14900e7bd24ec6a5a816775a45"
+      "sha256": "d673b5fd12c671be164bfd125662e7e4b9ff159ec22d10f94d9d2dfb2ca011fd"
     },
     {
       "name": "asymmetric-thinker",
@@ -289,13 +289,13 @@
     {
       "name": "reverse-engineer",
       "category": "engineering",
-      "description": "Work backward from an existing result to how it was made. Observes the outside, infers the hidden structure, tests the inferences, and writes down what is confirmed, what is guessed and what is unknown. For understanding things you are entitled to examine.",
+      "description": "Work backward from an existing built thing (a product, file format, mechanism) to how it was made. Observes the outside, infers the hidden structure, tests the inferences, and writes down what is confirmed, what is guessed and what is unknown. For understanding things you are entitled to examine.",
       "path": "skills/engineering/reverse-engineer/SKILL.md",
       "url": "https://github.com/spacepacket1/e3d-skills/blob/main/skills/engineering/reverse-engineer/SKILL.md",
       "raw_url": "https://raw.githubusercontent.com/spacepacket1/e3d-skills/main/skills/engineering/reverse-engineer/SKILL.md",
-      "words": 200,
+      "words": 210,
       "original": false,
-      "sha256": "59a88db2f3be3c9a85442bbcb920be5b0035b0fb855477f66bc005937f6673b7"
+      "sha256": "c11007324bda32d6a72b5a4b6702fea7494d425311e334d317ba6d33d91ff1db"
     },
     {
       "name": "systems-thinker",

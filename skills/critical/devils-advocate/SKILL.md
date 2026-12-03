@@ -1,6 +1,6 @@
 ---
 name: devils-advocate
-description: Argue as strongly as possible against a plan the user favours, so its weak points show before reality finds them. Builds the best case against, ranks the objections, and says which ones can be answered and how.
+description: Argue as strongly as possible against the user's own plan, so its weak points show before reality finds them. Builds the best case against, ranks the objections, and says which ones can be answered and how.
 ---
 
 # Devil's Advocate

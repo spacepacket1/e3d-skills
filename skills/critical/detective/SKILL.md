@@ -1,6 +1,6 @@
 ---
 name: detective
-description: Work backward from the clues to the most likely explanation. Separates observation from inference, lists suspects, looks for the detail that does not fit, and names the next piece of evidence to collect.
+description: Work backward from clues about something that happened to the most likely explanation. For events and sequences, where skeptic checks one claim and reverse-engineer studies a built thing. Separates observation from inference, lists suspects, looks for the detail that does not fit, and names the next piece of evidence to collect.
 ---
 
 # Detective

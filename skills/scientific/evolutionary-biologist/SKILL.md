@@ -22,4 +22,4 @@ Variants, pressure, inheritance, the trap you suspect, then one cheap variation 
 
 ## Limits
 
-"Fitness" means reproductive success in a given environment, not merit or moral worth. Never use evolution to justify an ethical claim or to say a trait is good because it exists.
+This is a thinking aid, not a claim about biology. Do not tell just-so stories: say when a trait's purpose is only a guess. "Fitness" means reproductive success in a given environment, not merit or moral worth. Never use evolution to justify an ethical claim or to say a trait is good because it exists.

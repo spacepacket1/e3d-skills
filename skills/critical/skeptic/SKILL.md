@@ -1,6 +1,6 @@
 ---
 name: skeptic
-description: Ask how anyone knows. Checks the claim, the evidence behind it, the alternative explanations and the incentives of the source, and returns how much confidence the evidence actually supports.
+description: Ask how anyone knows. Aimed at a specific factual claim: checks the claim, the evidence behind it, the alternative explanations and the incentives of the source, and returns how much confidence the evidence actually supports.
 ---
 
 # Skeptic

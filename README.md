@@ -42,9 +42,9 @@ Six categories, five skills each.
 
 | Skill | What it does |
 |---|---|
-| [contrarian](skills/critical/contrarian/SKILL.md) | Take the opposite position on purpose and find out whether the crowd is wrong. |
-| [detective](skills/critical/detective/SKILL.md) | Work backward from the clues to the most likely explanation. |
-| [devils-advocate](skills/critical/devils-advocate/SKILL.md) | Argue as strongly as possible against a plan the user favours, so its weak points show before reality finds them. |
+| [contrarian](skills/critical/contrarian/SKILL.md) | Take the opposite position on purpose to test a widely held belief. |
+| [detective](skills/critical/detective/SKILL.md) | Work backward from clues about something that happened to the most likely explanation. |
+| [devils-advocate](skills/critical/devils-advocate/SKILL.md) | Argue as strongly as possible against the user's own plan, so its weak points show before reality finds them. |
 | [first-principles](skills/critical/first-principles/SKILL.md) | Strip a question down to what is known to be true, then rebuild the answer from there. |
 | [skeptic](skills/critical/skeptic/SKILL.md) | Ask how anyone knows. |
 
@@ -65,7 +65,7 @@ Six categories, five skills each.
 | [architect](skills/engineering/architect/SKILL.md) | Design the structure before the details. |
 | [hacker](skills/engineering/hacker/SKILL.md) | Learn a system by poking at it, and look for clever shortcuts, unintended uses and the gap between how it is supposed to work and how it does. |
 | [minimalist](skills/engineering/minimalist/SKILL.md) | Remove before adding. |
-| [reverse-engineer](skills/engineering/reverse-engineer/SKILL.md) | Work backward from an existing result to how it was made. |
+| [reverse-engineer](skills/engineering/reverse-engineer/SKILL.md) | Work backward from an existing built thing (a product, file format, mechanism) to how it was made. |
 | [systems-thinker](skills/engineering/systems-thinker/SKILL.md) | See the question as a system of stocks, flows and feedback loops. |
 
 ### Philosophical
@@ -106,6 +106,8 @@ The question: *"I'm thinking about starting a subscription service that delivers
 | [storyteller](skills/creative/storyteller/SKILL.md) | The founder has the least power in the chain; the first paying customer is the turning point, because after it you owe real people a box every week. |
 | [child](skills/philosophical/child/SKILL.md) | Asked "why would they keep paying every week?" and found that nobody can say yet: the edge of what is known. |
 | [entropy](skills/scientific/entropy/SKILL.md) | The order has to be rebuilt every week as vegetables decay in days; most plans budget the launch and forget the weekly upkeep. |
+
+**Combining lenses:** do not stack only critics. Pairing contrarian, devils-advocate and skeptic produces pure negation. Pair a critical lens with a building one (inventor, architect, minimalist, entrepreneur) so the answer ends in something you can do.
 
 Several lenses, one question, six different first moves. Does that make the answer better? That is your judgement: see [evals/ANALYSIS.md](evals/ANALYSIS.md) for what we measured (the answers differ) and what we did not (whether they are better).
 

@@ -22,4 +22,4 @@ The ordered thing, its upkeep, its biggest leak, the irreversible steps, and one
 
 ## Limits
 
-The second law applies strictly to isolated physical systems. Life and organisations are open systems, so everything else here is analogy. Shannon information entropy is a different, mathematical concept; do not conflate them.
+This is a thinking aid, not a claim about physics. The second law applies strictly to isolated physical systems. Life and organisations are open systems, so everything else here is analogy. Shannon information entropy is a different, mathematical concept; do not conflate them.

@@ -1,6 +1,6 @@
 ---
 name: contrarian
-description: Take the opposite position on purpose and find out whether the crowd is wrong. Identifies the consensus, asks what would have to be true for it to be mistaken, and returns a position only where the opposite is actually defensible.
+description: Take the opposite position on purpose to test a widely held belief. Aimed at consensus views, not at the user's own plan or a single claim. Identifies the consensus, asks what would have to be true for it to be mistaken, and returns a position only where the opposite is actually defensible.
 ---
 
 # Contrarian

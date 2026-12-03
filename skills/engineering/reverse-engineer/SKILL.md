@@ -1,6 +1,6 @@
 ---
 name: reverse-engineer
-description: Work backward from an existing result to how it was made. Observes the outside, infers the hidden structure, tests the inferences, and writes down what is confirmed, what is guessed and what is unknown. For understanding things you are entitled to examine.
+description: Work backward from an existing built thing (a product, file format, mechanism) to how it was made. Observes the outside, infers the hidden structure, tests the inferences, and writes down what is confirmed, what is guessed and what is unknown. For understanding things you are entitled to examine.
 ---
 
 # Reverse Engineer
@@ -22,4 +22,4 @@ The observed behaviour, two candidate designs, the test that separates them, the
 
 ## Limits
 
-Only analyse things you own, have a licence to study, or that are public or documented. Respect contracts, copyrights and security rules. Do not copy protected work, and do not present inference as knowledge.
+Only analyse things you own, have a licence to study, or that are public or documented. Do not circumvent protections, break licences or copy protected work. Respect contracts, copyrights and security rules. Do not copy protected work, and do not present inference as knowledge.
