@@ -7,13 +7,13 @@ Thanks for helping. This library prefers **a few distinctive skills over many ge
 - **One distinctive perspective** and a concrete method of 4 to 7 steps, not a list of tips.
 - **Expected output** that says what the answer should contain.
 - **Limits**: where the lens stops being true or useful. Where a skill borrows from science, say which parts are real science and which are metaphor ("by analogy").
-- **Self-contained.** A skill is one `SKILL.md` file. It must not depend on other files, tools, scripts or on E3D Pilot.
+- **Self-contained.** A skill is one Markdown file. It must not depend on other files, tools, scripts or on E3D Pilot.
 - **Honest.** No invented facts, no false credentials ("you are a Nobel laureate"), no pseudoscience.
 - **Short.** Aim for 75 to 250 words of instructions. The validator warns outside that range and fails above 400.
 
 ## File format
 
-Follow the [Agent Skills](https://agentskills.io) `SKILL.md` convention:
+Use the [Agent Skills](https://agentskills.io) frontmatter and body format:
 
 ```markdown
 ---
@@ -26,15 +26,15 @@ description: One or two sentences: what the skill does and when to use it.
 ...instructions...
 ```
 
-- `name`: lowercase letters, digits and single hyphens, at most 40 characters (E3D Pilot's limit; the spec allows 64). It must equal the directory name.
+- `name`: lowercase letters, digits and single hyphens, at most 40 characters (E3D Pilot's limit; the spec allows 64). It must equal the file name without `.md`.
 - `description`: required, at most 1,024 characters.
 - Use only `name` and `description` unless you have a reason. Optional spec fields (`license`, `compatibility`, `metadata`, `allowed-tools`) are accepted by the validator.
-- Put the skill at `skills/<category>/<name>/SKILL.md`. Categories: creative, scientific, critical, strategic, engineering, philosophical.
+- Put the skill at `skills/<name>.md` (one flat file) and list it under its category in `CATEGORY_MAP` in `scripts/lib.mjs`. Categories: creative, scientific, critical, strategic, engineering, philosophical. `node scripts/install.mjs` converts to the `<name>/SKILL.md` folder layout that Claude Code and Codex read.
 
 ## Steps
 
 1. Fork the repository and create a branch.
-2. Add `skills/<category>/<name>/SKILL.md`.
+2. Add `skills/<name>.md` and its entry in `CATEGORY_MAP`.
 3. Run `npm run build` to regenerate `skills.json`, then add the skill to the table in `README.md`.
 4. Run `npm test`. It must pass with no errors.
 5. Try your skill on at least two questions from `evals/questions.json` and check that its answer differs in a useful way from the no-skill baseline and from similar skills. Mention what you tried in the pull request.
