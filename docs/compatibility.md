@@ -19,7 +19,7 @@ Not tested, so not claimed: other Agent Skills clients, other Codex versions, Wi
 ```bash
 git clone https://github.com/spacepacket1/e3d-skills
 mkdir -p ~/.claude/skills
-cp -R e3d-skills/skills/scientific/entropy ~/.claude/skills/
+cp -R e3d-skills/skills/entropy ~/.claude/skills/
 ```
 
 Then ask Claude Code for the lens by name, for example: "Use the entropy skill on this design."
@@ -28,7 +28,7 @@ Then ask Claude Code for the lens by name, for example: "Use the entropy skill o
 
 ```bash
 mkdir -p .agents/skills
-cp -R e3d-skills/skills/critical/first-principles .agents/skills/
+cp -R e3d-skills/skills/first-principles .agents/skills/
 ```
 
 Then ask Codex to use the `first-principles` skill.

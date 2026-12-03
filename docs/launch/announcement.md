@@ -27,7 +27,7 @@ Most prompt libraries give you more instructions. We wanted more perspectives. A
 ## Try it
 
     git clone https://github.com/spacepacket1/e3d-skills
-    cp -R e3d-skills/skills/critical/skeptic ~/.claude/skills/
+    cp -R e3d-skills/skills/skeptic ~/.claude/skills/
 
 Repository: https://github.com/spacepacket1/e3d-skills
 
