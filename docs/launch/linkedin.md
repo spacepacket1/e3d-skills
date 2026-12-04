@@ -1,6 +1,8 @@
-# LinkedIn post (draft, not published)
+# LinkedIn post (published 2026-12-03)
 
-Plain text below, ready to paste. Post it yourself; the repository must be public and the link checked first.
+Published on LinkedIn: https://lnkd.in/p/gZaZAEnh
+
+The text below is the draft it was posted from; the posted wording may differ slightly.
 
 ---
 
